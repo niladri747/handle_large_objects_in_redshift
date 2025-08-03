@@ -1,4 +1,4 @@
-# Handle Large Objects - AWS Data Processing Solution
+# Handle Large Objects in Redshift - Data Processing Solution
 
 ## Overview
 
