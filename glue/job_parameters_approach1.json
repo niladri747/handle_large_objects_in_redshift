@@ -1,0 +1,7 @@
+{
+  "--JOB_NAME": "field-compression-job",
+  "--source_database": "large_object_test",
+  "--source_table": "table_a",
+  "--field_to_compress": "payload",
+  "--output_s3_path": "s3://niladri-demo-us-east-data-processing/large_object_test/table_a_compressed/"
+} 
