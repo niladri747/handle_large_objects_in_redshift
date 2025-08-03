@@ -134,7 +134,7 @@ aws s3 mb s3://your-data-processing-bucket
 
 1. **Create staging table**:
    ```sql
-   CREATE TABLE loan_onboarding_state_transition_staging_grab (
+   CREATE TABLE loan_onboarding_state_transition_staging (
        "is_deleted" BOOLEAN,
        "loan_offer_id" VARCHAR(256),
        "reference_id" VARCHAR(256),
@@ -201,7 +201,7 @@ aws s3 mb s3://your-data-processing-bucket
 ### Step 5: Load Data into Redshift
 
 ```sql
-COPY loan_onboarding_state_transition_staging_grab
+COPY loan_onboarding_state_transition_staging
 FROM 's3://your-data-processing-bucket/output-path/'
 IAM_ROLE 'arn:aws:iam::YOUR-ACCOUNT:role/redshift-s3-role'
 FORMAT AS PARQUET;
@@ -214,7 +214,7 @@ FORMAT AS PARQUET;
 SELECT 
     reference_id,
     decompress_payload_extract_1(payload, 'program_id') as program_id
-FROM loan_onboarding_state_transition_staging_grab;
+FROM loan_onboarding_state_transition_staging;
 ```
 
 ### Extract Multiple Keys
@@ -222,7 +222,7 @@ FROM loan_onboarding_state_transition_staging_grab;
 SELECT 
     reference_id,
     decompress_payload_extract_1(payload, 'program_id', 'user_profile_id') as extracted_data
-FROM loan_onboarding_state_transition_staging_grab;
+FROM loan_onboarding_state_transition_staging;
 ```
 
 ### Extract Nested Fields
@@ -230,7 +230,7 @@ FROM loan_onboarding_state_transition_staging_grab;
 SELECT 
     reference_id,
     decompress_payload_extract_1(payload, 'data.fields.terms_and_conditions') as terms_conditions
-FROM loan_onboarding_state_transition_staging_grab;
+FROM loan_onboarding_state_transition_staging;
 ```
 
 ### Get Full Decompressed Payload
@@ -238,7 +238,7 @@ FROM loan_onboarding_state_transition_staging_grab;
 SELECT 
     reference_id,
     decompress_payload_extract_1(payload) as full_payload
-FROM loan_onboarding_state_transition_staging_grab;
+FROM loan_onboarding_state_transition_staging;
 ```
 
 ## Configuration
