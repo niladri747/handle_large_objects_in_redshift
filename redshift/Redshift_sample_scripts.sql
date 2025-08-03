@@ -1,5 +1,5 @@
 
-CREATE TABLE loan_onboarding_state_transition_staging_grab (
+CREATE TABLE loan_onboarding_state_transition_staging (
     "is_deleted" BOOLEAN,
     "loan_offer_id" VARCHAR(256),
     "reference_id" VARCHAR(256),
@@ -15,7 +15,7 @@ CREATE TABLE loan_onboarding_state_transition_staging_grab (
 );
 
 COPY loan_onboarding_state_transition_staging_grab
-FROM 's3://niladri-synthetic-data/large_objects_output_grab/'
+FROM 's3://niladri-synthetic-data/large_objects_output/'
 IAM_ROLE 'arn:aws:iam::054834381053:role/redshiftadminservicerole'
 format as parquet;
 
@@ -48,6 +48,6 @@ SELECT
     decompress_payload_extract_1(payload, 'data.fields.terms_and_conditions') as terms_and_conditions,
     -- now extracting the large field. the value will be returned with all the whitespaces and special charcters removed with 65k bytes.
     decompress_payload_extract_1(payload, 'data.fields.agreement') as agreement
-FROM loan_onboarding_state_transition_staging_grab
+FROM loan_onboarding_state_transition_staging
 where reference_id = '8139fe8919e04627bcc776cefc28b63b' --- this is the reference_id with 250K value
 ;
